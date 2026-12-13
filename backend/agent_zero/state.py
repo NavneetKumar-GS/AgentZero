@@ -7,10 +7,11 @@ class ExecutionTrace(TypedDict):
     user_input:str
     message: List[Dict[str, Any]]
     final_output:str
+    total_tokens:int 
     latency_ms:float
     error:Optional[str]
 
-class AnamolyReport(TypedDict):
+class AnomalyReport(TypedDict):
     detected:bool
     failure_type:str
     severity:str
@@ -23,7 +24,7 @@ class AgentZeroState(TypedDict):
     golden_cases: List[Dict[str, any]] #Regression test inputs + expected assertions
 
     #Node1: Collect and detect
-    anamoly:AnamolyReport
+    anamoly:AnomalyReport
     known_fix: Optional[Dict[str, Any]]
 
     #Node:2 Root cause ananlyst
