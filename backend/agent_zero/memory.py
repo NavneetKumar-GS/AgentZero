@@ -43,7 +43,7 @@ class PatternMemory:
             patched_system_prompt: str,
             diff_summary: str
     ) -> None:
-        now = datetime.now(timezone.utc).isocalendar()
+        now = datetime.now(timezone.utc).isoformat()
         with sqlite3.connect(self.db_path) as conn:
             conn.execute("""
                 INSERT INTO verified_patches (
